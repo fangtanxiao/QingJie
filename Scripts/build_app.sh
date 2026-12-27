@@ -38,7 +38,7 @@ mkdir -p dist
 ARCH="$(uname -m)"
 ZIP="$PWD/dist/QingJie-$VERSION-macOS-$ARCH.zip"
 rm -f "$ZIP"
-ditto -c -k --keepParent "$APP" "$ZIP"
+( cd "$BUILD_DIR" && /usr/bin/zip -r -X -q "$ZIP" "$APP_NAME.app" )
 
 echo
 echo "App: $APP"
